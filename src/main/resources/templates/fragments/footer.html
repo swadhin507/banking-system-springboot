@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:remove="all">Banking System - Footer Fragment</title>
+</head>
+<body>
+<div th:fragment="footer">
+    <footer class="bg-light text-center text-lg-start mt-5">
+        <div class="container p-4">
+            <div class="row">
+                <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Banking System</h5>
+                    <p>
+                        Secure, reliable, and modern banking solution for all your financial needs.
+                        Available 24/7 for your convenience.
+                    </p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Quick Links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="/" class="text-dark">Home</a></li>
+                        <li><a href="/about" class="text-dark">About Us</a></li>
+                        <li><a href="/contact" class="text-dark">Contact</a></li>
+                        <li><a href="/privacy" class="text-dark">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt"></i> 123 Banking Street</li>
+                        <li><i class="bi bi-telephone"></i> +1 234 567 890</li>
+                        <li><i class="bi bi-envelope"></i> support@banking.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3 bg-primary text-white">
+            © 2024 Banking System. All rights reserved.
+        </div>
+    </footer>
+</div>
+</body>
+</html>

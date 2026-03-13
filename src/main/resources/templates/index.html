@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking System - Home</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<!-- Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
+
+<!-- Main Content -->
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <!-- Welcome Section -->
+            <div class="welcome-section mb-5">
+                <h1 class="display-4 fw-bold text-primary mb-3">
+                    <i class="bi bi-bank2"></i> Welcome to Modern Banking System
+                </h1>
+                <p class="lead text-secondary mb-4">
+                    <i class="bi bi-shield-check text-success"></i> Secure •
+                    <i class="bi bi-lightning-charge text-warning"></i> Reliable •
+                    <i class="bi bi-clock text-info"></i> Fast
+                </p>
+                <div class="alert alert-info bg-light border-0 shadow-sm p-4 mb-5">
+                    <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                    Experience the future of banking with our advanced digital platform.
+                </div>
+            </div>
+
+            <!-- Call to Action Buttons -->
+            <div class="cta-buttons mb-5">
+                <a th:href="@{/login}" class="btn btn-primary btn-lg px-5 me-3 shadow">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a th:href="@{/register}" class="btn btn-success btn-lg px-5 shadow">
+                    <i class="bi bi-person-plus"></i> Register
+                </a>
+            </div>
+
+            <!-- Features Section -->
+            <div class="row g-4 mt-5">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary bg-gradient text-white rounded-circle mb-3 mx-auto">
+                                <i class="bi bi-shield-lock fs-1"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Secure Banking</h5>
+                            <p class="card-text text-secondary">
+                                Your money is safe with our advanced security systems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-success bg-gradient text-white rounded-circle mb-3 mx-auto">
+                                <i class="bi bi-arrow-left-right fs-1"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Instant Transfers</h5>
+                            <p class="card-text text-secondary">
+                                Send money instantly to any account 24/7.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-card">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-info bg-gradient text-white rounded-circle mb-3 mx-auto">
+                                <i class="bi bi-clock-history fs-1"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">24/7 Access</h5>
+                            <p class="card-text text-secondary">
+                                Access your account anytime, anywhere.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<script src="/webjars/jquery/jquery.min.js"></script>
+<script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/js/banking.js"></script>
+</body>
+</html>

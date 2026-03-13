@@ -1,0 +1,41 @@
+# Compiled files
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+.mvn/
+mvnw
+mvnw.cmd
+
+# Logs
+logs/
+*.log
+
+# Database files
+*.db
+*.sqlite
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Application properties (if contains passwords)
+# application.properties (uncomment if you want to hide credentials)
+
+# Node modules (if any)
+node_modules/
+
+# Backup files
+*.bak
+*.swp
+*.swo
+*~

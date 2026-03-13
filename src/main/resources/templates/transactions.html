@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - Banking System</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/dashboard">
+            <i class="bi bi-bank"></i> Banking System
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">
+                        <i class="bi bi-house-door"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/accounts">
+                        <i class="bi bi-wallet2"></i> Accounts
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/transactions">
+                        <i class="bi bi-clock-history"></i> Transactions
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/transfer">
+                        <i class="bi bi-send"></i> Transfer
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> Profile
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile"><i class="bi bi-person"></i> My Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item logout-link" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hidden Account Number Field (Fixed) -->
+<input type="hidden" id="accountNumber" th:value="${account?.accountNumber}" />
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-clock-history text-primary"></i> Transaction History
+            </h2>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4" id="statsSection">
+        <div class="col-md-4">
+            <div class="stats-card">
+                <i class="bi bi-arrow-repeat"></i>
+                <h6>Total Transactions</h6>
+                <h2 id="totalTransactions">0</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card bg-success">
+                <i class="bi bi-plus-circle"></i>
+                <h6>Total Deposits</h6>
+                <h2 id="totalDeposits">₹ 0.00</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card bg-danger">
+                <i class="bi bi-dash-circle"></i>
+                <h6>Total Withdrawals</h6>
+                <h2 id="totalWithdrawals">₹ 0.00</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-funnel"></i> Filter Transactions</h5>
+            <div>
+                <button class="btn btn-sm btn-light me-2" id="exportBtn">
+                    <i class="bi bi-download"></i> Export
+                </button>
+                <button class="btn btn-sm btn-light" id="printBtn">
+                    <i class="bi bi-printer"></i> Print
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label for="filterType" class="form-label">Transaction Type</label>
+                    <select class="form-select" id="filterType">
+                        <option value="all">All Transactions</option>
+                        <option value="CREDIT">Deposits Only</option>
+                        <option value="DEBIT">Withdrawals Only</option>
+                        <option value="TRANSFER">Transfers Only</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="dateRange" class="form-label">Date Range</label>
+                    <select class="form-select" id="dateRange">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">Last 7 Days</option>
+                        <option value="month">Last 30 Days</option>
+                        <option value="year">Last Year</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="searchTransaction" class="form-label">Search</label>
+                    <input type="text" class="form-control" id="searchTransaction"
+                           placeholder="Search by description or amount...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="bi bi-table"></i> All Transactions</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Transaction Type</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>To Account</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="transactionsBody">
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="empty-state">
+                                <i class="bi bi-arrow-repeat spin"></i>
+                                <h4>Loading Transactions...</h4>
+                                <p>Please wait while we fetch your transaction history.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="bi bi-bank"></i> Banking System</h5>
+                <p>Secure, reliable, and modern banking solution for all your financial needs.</p>
+            </div>
+            <div class="col-md-3">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h5>Contact Info</h5>
+                <ul>
+                    <li><i class="bi bi-geo-alt-fill"></i> 123 Banking Street</li>
+                    <li><i class="bi bi-telephone-fill"></i> +1 234 567 890</li>
+                    <li><i class="bi bi-envelope-fill"></i> support@banking.com</li>
+                </ul>
+            </div>
+        </div>
+        <hr>
+        <div class="text-center">
+            <p>© 2024 Banking System. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/webjars/jquery/jquery.min.js"></script>
+<script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/js/banking.js"></script>
+</body>
+</html>
